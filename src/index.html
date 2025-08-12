@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+</head>
+<body>
+  <style>
+      body {
+        font-family: "Poppins", sans-serif;
+
+        background: linear-gradient(135deg, #1a233e 0%, #0d1222 100%);
+      }
+      .liquid-glass {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+      }
+      .task-item {
+        transition: all 0.3s ease-in-out;
+        transform: scale(1);
+        cursor: grab;
+      }
+      .task-item.completed span {
+        text-decoration: line-through;
+        color: #d1d5db;
+      }
+      .input-glow:focus {
+        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.5);
+      }
+      .edit-input {
+        background: none;
+        border: none;
+        outline: none;
+        color: white;
+        font-size: 1rem;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+      }
+      .dragging {
+        opacity: 0.5;
+      }
+      .drag-over {
+        border-top: 2px solid #5e9aeb;
+      }
+    </style>
+  </head>
+  <body class="flex items-center justify-center min-h-screen p-4">
+    <div class="liquid-glass rounded-xl p-6 md:p-8 max-w-lg w-full">
+      <h1
+        class="text-3xl md:text-4xl font-semibold text-white mb-6 text-center"
+      >
+        List Ajaa!
+      </h1>
+      <div class="flex space-x-2 mb-6">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Tambahkan tugas baru..."
+          class="flex-1 p-3 bg-white/20 text-white rounded-lg border-2 border-white/30 focus:outline-none input-glow placeholder:text-gray-200"
+        />
+        <button
+          id="addButton"
+          class="bg-blue-600 text-white p-3 mr- rounded-lg font-medium hover:bg-blue-300 transition duration-300 shadow-md"
+        >
+          Tambah
+        </button>
+      </div>
+
+      <ul id="taskList" class="space-y-3"></ul>
+
+      <div
+        class="flex flex-col md:flex-row items-center justify-between mt-6 pt-4 border-t border-white/20 text-white text-sm"
+      >
+        <span id="itemsLeft" class="mb-4 md:mb-0">0 item tersisa</span>
+
+        <div class="flex space-x-2">
+          <button
+            id="filterAll"
+            class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 transition duration-200 font-semibold text-blue-400"
+          >
+            Semua
+          </button>
+          <button
+            id="filterActive"
+            class="px-3 py-1 rounded-full hover:bg-white/20 transition duration-200 text-white"
+          >
+            Aktif
+          </button>
+          <button
+            id="filterCompleted"
+            class="px-3 py-1 rounded-full hover:bg-white/20 transition duration-200 text-white"
+          >
+            Selesai
+          </button>
+        </div>
+
+        <button
+          id="clearCompletedButton"
+          class="mt-4 md:mt-0 px-3 py-1 rounded-full hover:bg-white/20 transition duration-200 text-white"
+        >
+          Hapus yang Selesai
+        </button>
+      </div>
+    </div>
+</body>
+
+<script src="script.js"></script>
+</html>
